@@ -16,7 +16,7 @@
   const VIEW_META = {
     dashboard: { title: 'Dashboard', desc: 'Ringkasan seluruh persiapan pernikahan Anda' },
     budget: { title: 'Anggaran & Transaksi', desc: 'Rencana biaya yang otomatis terpenuhi dari input transaksi' },
-    timeline: { title: 'Timeline Gantt Chart', desc: 'Geser bar atau tarik ujungnya untuk mengatur jadwal secara dinamis' },
+    timeline: { title: 'Timeline', desc: 'Geser bar atau tarik ujungnya untuk mengatur jadwal secara dinamis' },
     savings: { title: 'Tabungan Bersama', desc: 'Pantau target, setoran pria & wanita, dan persentase kontribusi' },
     guests: { title: 'Daftar Tamu', desc: 'Dua tabel berdampingan untuk tamu pihak pria dan wanita' },
     vendors: { title: 'Daftar Vendor', desc: 'Kelola kontak, kategori, status, dan pricelist vendor' },
@@ -969,7 +969,7 @@
               <h3 class="card-title">&#128197; Agenda Terdekat</h3>
               <p class="card-subtitle">Kegiatan yang sedang berjalan atau akan dimulai</p>
             </div>
-            <button class="btn btn-soft btn-sm" data-goto="timeline">Lihat Gantt</button>
+            <button class="btn btn-soft btn-sm" data-goto="timeline">Lihat Timeline</button>
           </div>
           ${upcoming.length ? `
             <div class="mini-list">
@@ -1394,7 +1394,21 @@
     });
   }
 
-  // ==================== 3. TIMELINE (GANTT CHART DINAMIS) ====================
+  // ==================== 3. TIMELINE ====================
+  function computeTimelineProgress(task) {
+    if (!task) return 0;
+    if (task.status === 'Selesai') return 100;
+    const s = task.startDate;
+    const e = (task.endDate && task.endDate >= s) ? task.endDate : s;
+    if (!s) return 0;
+    const today = todayISO();
+    if (today < s) return 0;
+    if (today >= e) return 100;
+    const total = Math.max(1, diffDays(s, e));
+    const elapsed = Math.max(0, diffDays(s, today));
+    return Math.max(0, Math.min(100, Math.round((elapsed / total) * 100)));
+  }
+
   function renderTimeline(el) {
     const items = [...state.data.timeline]
       .filter((t) => !state.ui.ganttStatusFilter || t.status === state.ui.ganttStatusFilter)
@@ -1525,7 +1539,7 @@
                   const durDays = Math.max(1, diffDays(s, e) + 1);
                   const width = Math.max(22, durDays * pxPerDay);
                   const pal = barPalette[t.category] || { bg: '#f1eaf7', color: '#4c3e59' };
-                  const prog = Math.max(0, Math.min(100, Number(t.progress) || 0));
+                  const prog = computeTimelineProgress(t);
                   return `
                     <div class="gantt-row" style="background-size:${scale === 'week' ? 7 * pxPerDay : 30 * pxPerDay}px 100%;">
                       <div class="gantt-bar"
@@ -1548,7 +1562,7 @@
         ` : '<div class="empty-state"><div class="emoji">&#128197;</div>Belum ada kegiatan timeline. Tambahkan kegiatan pertama Anda!</div>'}
 
         <div class="gantt-legend">
-          <span><strong>Tip:</strong> Geser bar ke kiri/kanan untuk memindah jadwal, atau tarik tepi kiri/kanan bar untuk memperpanjang/memperpendek durasi. Klik ikon pensil untuk ubah tanggal presisi.</span>
+          <span><strong>Tip:</strong> Progres (%) dihitung otomatis dari posisi <strong>Hari Ini</strong> terhadap rentang tanggal mulai–selesai (atau 100% jika status <em>Selesai</em>). Geser bar atau tarik ujungnya untuk ubah jadwal, atau klik ikon pensil untuk edit presisi.</span>
         </div>
       </div>
     `;
@@ -1644,8 +1658,9 @@
           const task = state.data.timeline.find((t) => t.id === taskId);
           if (!task) return;
           try {
-            await upsertItem('timeline', Object.assign({}, task, { startDate: newStart, endDate: newEnd }));
-            toast(`Jadwal "${task.title}" diperbarui: ${formatDateID(newStart)} – ${formatDateID(newEnd)}`, 'success');
+            const autoProg = computeTimelineProgress({ startDate: newStart, endDate: newEnd, status: task.status });
+            await upsertItem('timeline', Object.assign({}, task, { startDate: newStart, endDate: newEnd, progress: autoProg }));
+            toast(`Jadwal "${task.title}" diperbarui: ${formatDateID(newStart)} – ${formatDateID(newEnd)} (${autoProg}%)`, 'success');
           } catch (err) {
             renderTimeline(root);
           }
@@ -1660,6 +1675,7 @@
 
   function openTimelineModal(item = null) {
     const categories = ['Venue', 'Vendor', 'Kesehatan', 'Administrasi', 'Persiapan', 'Tamu', 'Hari-H'];
+    const initialProg = computeTimelineProgress(item || { startDate: todayISO(), endDate: addDays(todayISO(), 14), status: 'Belum Mulai' });
     openModal({
       title: item ? 'Edit Kegiatan Timeline' : 'Tambah Kegiatan Timeline',
       body: `
@@ -1683,23 +1699,26 @@
           <div class="form-row">
             <div class="form-group">
               <label class="form-label">Tanggal Mulai *</label>
-              <input class="input" type="date" name="startDate" required value="${esc(item ? item.startDate : todayISO())}" />
+              <input class="input" type="date" name="startDate" id="tl-start-input" required value="${esc(item ? item.startDate : todayISO())}" />
             </div>
             <div class="form-group">
               <label class="form-label">Tanggal Selesai *</label>
-              <input class="input" type="date" name="endDate" required value="${esc(item ? item.endDate : addDays(todayISO(), 14))}" />
+              <input class="input" type="date" name="endDate" id="tl-end-input" required value="${esc(item ? item.endDate : addDays(todayISO(), 14))}" />
             </div>
           </div>
           <div class="form-row">
             <div class="form-group">
               <label class="form-label">Status</label>
-              <select class="select" name="status">
+              <select class="select" name="status" id="tl-status-input">
                 ${['Belum Mulai', 'Berjalan', 'Selesai', 'Tertunda'].map((s) => `<option value="${s}" ${item && item.status === s ? 'selected' : ''}>${s}</option>`).join('')}
               </select>
             </div>
             <div class="form-group">
-              <label class="form-label">Progres (<span id="tl-prog-lbl">${item ? item.progress : 0}</span>%)</label>
-              <input type="range" name="progress" min="0" max="100" step="5" value="${item ? item.progress : 0}" style="width:100%; margin-top:8px;" oninput="document.getElementById('tl-prog-lbl').textContent=this.value" />
+              <label class="form-label">Progres Otomatis (<span id="tl-prog-lbl">${initialProg}</span>%)</label>
+              <div class="progress-track" style="margin-top:10px;">
+                <div class="progress-fill sky" id="tl-prog-fill" style="width:${initialProg}%;"></div>
+              </div>
+              <div class="small muted" style="margin-top:4px;">Otomatis dari tanggal hari ini (100% jika Selesai).</div>
             </div>
           </div>
           <div class="form-group">
@@ -1711,6 +1730,18 @@
       submitText: item ? 'Simpan Perubahan' : 'Tambahkan',
       extraLeftHtml: item ? `<button type="button" class="btn btn-danger-soft btn-sm" id="m-tl-del">Hapus</button>` : '',
       onOpen: (close) => {
+        const sInp = $('#tl-start-input');
+        const eInp = $('#tl-end-input');
+        const stInp = $('#tl-status-input');
+        const refreshPreview = () => {
+          const p = computeTimelineProgress({ startDate: sInp.value, endDate: eInp.value, status: stInp.value });
+          $('#tl-prog-lbl').textContent = p;
+          $('#tl-prog-fill').style.width = `${p}%`;
+        };
+        sInp.addEventListener('change', refreshPreview);
+        eInp.addEventListener('change', refreshPreview);
+        stInp.addEventListener('change', refreshPreview);
+
         const delBtn = $('#m-tl-del');
         if (delBtn) delBtn.addEventListener('click', async () => {
           if (confirm(`Hapus kegiatan "${item.title}"?`)) {
@@ -1731,8 +1762,7 @@
           return false;
         }
         const status = fd.get('status');
-        let progress = Number(fd.get('progress')) || 0;
-        if (status === 'Selesai') progress = 100;
+        const progress = computeTimelineProgress({ startDate: s, endDate: e, status });
         await upsertItem('timeline', {
           id: item ? item.id : undefined,
           createdAt: item ? item.createdAt : undefined,
@@ -1745,7 +1775,7 @@
           progress,
           notes: fd.get('notes').trim(),
         });
-        toast(item ? 'Kegiatan diperbarui.' : 'Kegiatan ditambahkan ke Gantt Chart.', 'success');
+        toast(item ? 'Kegiatan diperbarui.' : 'Kegiatan ditambahkan ke Timeline.', 'success');
       },
     });
   }
