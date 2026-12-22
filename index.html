@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wedding Planner — Rencana Hari Bahagia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <!-- ==================== LAYAR LOGIN / PIN & KONEKSI ==================== -->
+  <section id="auth-screen" class="auth-screen">
+    <div class="auth-card" id="auth-card">
+      <div class="auth-emblem" aria-hidden="true">&#10084;</div>
+      <h1 class="auth-title" id="auth-heading">Wedding Planner</h1>
+      <p class="auth-subtitle">Masukkan PIN bersama untuk membuka rencana hari bahagia Anda</p>
+
+      <div class="mode-pills" role="tablist">
+        <button type="button" class="mode-pill active" data-auth-mode="live" id="tab-mode-live">
+          Google Sheets API
+        </button>
+        <button type="button" class="mode-pill" data-auth-mode="demo" id="tab-mode-demo">
+          Mode Demo Lokal
+        </button>
+      </div>
+
+      <form id="auth-form" class="auth-form" autocomplete="off">
+        <div class="form-group" id="api-url-group">
+          <label class="form-label" for="auth-api-url">URL Web App Google Apps Script</label>
+          <input
+            id="auth-api-url"
+            type="url"
+            class="input"
+            placeholder="https://script.google.com/macros/s/.../exec"
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="auth-pin">PIN Akses Bersama</label>
+          <div class="pin-input-wrap">
+            <input
+              id="auth-pin"
+              type="password"
+              inputmode="numeric"
+              maxlength="12"
+              class="input pin-input"
+              placeholder="••••••"
+              required
+            />
+            <button type="button" class="pin-toggle" id="pin-toggle-btn" title="Lihat/Sembunyikan PIN">&#128065;</button>
+          </div>
+        </div>
+
+        <div id="auth-error" class="auth-error hidden"></div>
+
+        <button type="submit" class="btn btn-primary" id="auth-submit-btn" style="width:100%; padding:11px 16px; margin-top:4px;">
+          Buka Wedding Planner
+        </button>
+      </form>
+
+      <div class="auth-hint" id="auth-hint">
+        <strong>Tips:</strong> Jika belum memasang Google Sheet, pilih <strong>Mode Demo Lokal</strong> dan masukkan PIN default <code>123456</code> untuk langsung mencoba semua fitur. Pasangan Anda juga bisa masuk lewat <em>Link Berbagi Ber-Token</em> dari menu Pengaturan.
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SHELL APLIKASI UTAMA ==================== -->
+  <div id="app-shell" class="app-shell hidden">
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Menu Utama">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">&#10047;</div>
+        <div class="brand-text">
+          <h2 class="brand-title" id="sidebar-couple">Wedding Planner</h2>
+          <div class="brand-sub" id="sidebar-date">Menuju Hari-H</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="nav-list">
+        <div class="nav-group-label">Utama</div>
+        <button type="button" class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">&#127968;</span>
+          <span>Dashboard</span>
+        </button>
+
+        <div class="nav-group-label">Perencanaan</div>
+        <button type="button" class="nav-item" data-view="budget">
+          <span class="nav-icon">&#128176;</span>
+          <span>Anggaran</span>
+          <span class="nav-badge" id="nav-badge-budget">0%</span>
+        </button>
+        <button type="button" class="nav-item" data-view="savings">
+          <span class="nav-icon">&#127974;</span>
+          <span>Tabungan</span>
+          <span class="nav-badge" id="nav-badge-savings">0%</span>
+        </button>
+        <button type="button" class="nav-item" data-view="timeline">
+          <span class="nav-icon">&#128197;</span>
+          <span>Timeline</span>
+        </button>
+        <button type="button" class="nav-item" data-view="vendors">
+          <span class="nav-icon">&#127978;</span>
+          <span>List Vendor</span>
+          <span class="nav-badge" id="nav-badge-vendors">0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="guests">
+          <span class="nav-icon">&#128101;</span>
+          <span>List Tamu</span>
+          <span class="nav-badge" id="nav-badge-guests">0</span>
+        </button>
+
+        <div class="nav-group-label">Checklist</div>
+        <button type="button" class="nav-item" data-view="medical">
+          <span class="nav-icon">&#129658;</span>
+          <span>Medical Checkup</span>
+          <span class="nav-badge" id="nav-badge-medical">0/0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="documents">
+          <span class="nav-icon">&#128196;</span>
+          <span>Dokumen Berkas</span>
+          <span class="nav-badge" id="nav-badge-documents">0/0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="seserahan">
+          <span class="nav-icon">&#127873;</span>
+          <span>Seserahan</span>
+          <span class="nav-badge" id="nav-badge-seserahan">0/0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="connection-pill" id="connection-pill">
+          <span class="conn-dot demo" id="conn-dot"></span>
+          <span id="conn-label">Mode Demo Lokal</span>
+        </div>
+        <div class="sidebar-actions">
+          <button type="button" class="btn btn-soft btn-sm" id="btn-open-settings" title="Pengaturan & Link Pasangan">
+            &#9881; Akses
+          </button>
+          <button type="button" class="btn btn-soft btn-sm" id="btn-logout" title="Kunci Aplikasi">
+            &#128274; Kunci
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-btn" id="menu-btn" aria-label="Buka Menu">&#9776;</button>
+          <div>
+            <h1 class="page-title" id="page-title">Dashboard</h1>
+            <p class="page-desc" id="page-desc">Ringkasan seluruh persiapan pernikahan Anda</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="countdown-chip" id="topbar-countdown">&#10084; Menghitung...</div>
+          <button type="button" class="btn btn-soft btn-sm" id="btn-sync" title="Sinkronkan ulang dari Google Sheet">
+            &#8635; Sync
+          </button>
+        </div>
+      </header>
+
+      <main class="content" id="view-container">
+        <!-- Dirender secara dinamis oleh app.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL CONTAINER ==================== -->
+  <div id="modal-root" class="hidden"></div>
+
+  <!-- ==================== GANTT TOOLTIP ==================== -->
+  <div id="gantt-tooltip" class="gantt-tooltip hidden"></div>
+
+  <!-- ==================== TOAST NOTIFICATIONS ==================== -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
