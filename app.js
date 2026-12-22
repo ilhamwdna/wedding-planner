@@ -1308,7 +1308,7 @@
           </div>
           <div class="form-group">
             <label class="form-label">Target Anggaran (Rp) *</label>
-            <input class="input font-mono" name="targetAmount" type="number" min="0" step="1000" required value="${esc(item ? item.targetAmount : '')}" placeholder="15000000" />
+            <input class="input font-mono" name="targetAmount" type="number" min="0" step="1" required value="${esc(item ? item.targetAmount : '')}" placeholder="15000000" />
           </div>
           <div class="form-group">
             <label class="form-label">Catatan</label>
@@ -1358,7 +1358,7 @@
             </div>
             <div class="form-group">
               <label class="form-label">Nominal (Rp) *</label>
-              <input class="input font-mono" type="number" name="amount" min="1" step="1000" required value="${esc(item ? item.amount : '')}" placeholder="5000000" />
+              <input class="input font-mono" type="number" name="amount" min="1" step="1" required value="${esc(item ? item.amount : '')}" placeholder="5000000" />
             </div>
           </div>
           <div class="form-group">
@@ -1947,7 +1947,7 @@
           </div>
           <div class="form-group">
             <label class="form-label">Nominal Setoran (Rp) *</label>
-            <input class="input font-mono" type="number" name="amount" min="1" step="1000" required value="${esc(item ? item.amount : '')}" placeholder="5000000" />
+            <input class="input font-mono" type="number" name="amount" min="1" step="1" required value="${esc(item ? item.amount : '')}" placeholder="5000000" />
           </div>
           <div class="form-group">
             <label class="form-label">Metode / Tujuan</label>
@@ -1994,7 +1994,7 @@
           </div>
           <div class="form-group" id="m-manual-wrap">
             <label class="form-label">Target Manual (Rp)</label>
-            <input class="input font-mono" type="number" name="savingsTargetManual" min="0" step="100000" value="${esc(s.savingsTargetManual || '150000000')}" />
+            <input class="input font-mono" type="number" name="savingsTargetManual" min="0" step="1" value="${esc(s.savingsTargetManual || '150000000')}" />
           </div>
         </form>
       `,
@@ -2586,7 +2586,7 @@
             </div>
             <div class="form-group">
               <label class="form-label">Estimasi Biaya (Rp)</label>
-              <input class="input font-mono" type="number" name="cost" min="0" step="10000" value="${esc(item ? item.cost : 0)}" />
+              <input class="input font-mono" type="number" name="cost" min="0" step="1" value="${esc(item ? item.cost : 0)}" />
             </div>
           </div>
           <div class="form-group">
@@ -2963,7 +2963,7 @@
           </div>
           <div class="form-group">
             <label class="form-label">Harga (Rp) *</label>
-            <input class="input font-mono" type="number" name="price" min="0" step="1000" required value="${esc(item ? item.price : '')}" placeholder="850000" />
+            <input class="input font-mono" type="number" name="price" min="0" step="1" required value="${esc(item ? item.price : '')}" placeholder="850000" />
           </div>
           <div class="form-group">
             <label class="form-label">Link Pembelian (Shopee / Tokopedia / Web)</label>
