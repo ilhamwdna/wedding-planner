@@ -1428,6 +1428,28 @@ table.data-table {
   flex-wrap: wrap;
 }
 
+.vendor-pl-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pl-link-row {
+  display: grid;
+  grid-template-columns: 155px 1fr 34px;
+  gap: 8px;
+  align-items: center;
+}
+
+@media (max-width: 600px) {
+  .pl-link-row {
+    grid-template-columns: 1fr 34px;
+  }
+  .pl-link-row input[data-pl-label] {
+    grid-column: 1 / -1;
+  }
+}
+
 /* ==================== CHECKLIST ==================== */
 .checklist-progress-card {
   background: linear-gradient(135deg, var(--pastel-sage-soft), var(--pastel-sky-soft));

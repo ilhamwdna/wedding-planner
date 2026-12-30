@@ -2259,6 +2259,55 @@
   }
 
   // ==================== 6. LIST VENDOR ====================
+  function parsePricelistLinks(raw) {
+    if (Array.isArray(raw)) {
+      return raw
+        .map((x) => ({
+          label: String((x && x.label) || '').trim(),
+          url: safeUrl(x && x.url),
+        }))
+        .filter((x) => x.url);
+    }
+    const str = String(raw || '').trim();
+    if (!str) return [];
+    if (str.startsWith('[')) {
+      try {
+        const parsed = JSON.parse(str);
+        if (Array.isArray(parsed)) {
+          return parsed
+            .map((x) => ({
+              label: String((x && x.label) || '').trim(),
+              url: safeUrl(typeof x === 'string' ? x : (x && x.url)),
+            }))
+            .filter((x) => x.url);
+        }
+      } catch (e) { /* lanjutkan ke pemisah teks biasa */ }
+    }
+    return str
+      .split(/[\n,]+/)
+      .map((part) => part.trim())
+      .filter(Boolean)
+      .map((url) => ({ label: '', url: safeUrl(url) }))
+      .filter((x) => x.url);
+  }
+
+  function serializePricelistLinks(links) {
+    const clean = (links || [])
+      .map((x) => ({
+        label: String(x.label || '').trim(),
+        url: String(x.url || '').trim(),
+      }))
+      .filter((x) => x.url);
+    if (!clean.length) return '';
+    if (clean.length === 1 && !clean[0].label) return clean[0].url;
+    return JSON.stringify(clean);
+  }
+
+  function formatPricelistLabel(link, idx, total) {
+    if (link.label) return link.label;
+    return total > 1 ? `Pricelist ${idx + 1}` : 'Link Pricelist';
+  }
+
   function renderVendors(el) {
     const categories = getSettingsList('vendorCategories', ['Venue', 'Catering', 'Dekorasi', 'MUA & Attire', 'Fotografi & Video', 'Wedding Organizer', 'Lain-lain']);
     const statuses = ['Survei', 'Negosiasi', 'Booking', 'Lunas'];
@@ -2299,7 +2348,7 @@
             ${list.map((v) => {
               const wa = cleanWaPhone(v.phone);
               const ig = String(v.instagram || '').replace(/^@/, '').trim();
-              const plUrl = safeUrl(v.pricelistUrl);
+              const plLinks = parsePricelistLinks(v.pricelistUrl);
               return `
                 <div class="vendor-card">
                   <div class="vendor-card-head">
@@ -2316,10 +2365,14 @@
                     ${ig ? `<div>&#128247; @${esc(ig)}</div>` : ''}
                     ${v.notes ? `<div class="muted" style="margin-top:3px;">${esc(v.notes)}</div>` : ''}
                   </div>
+                  ${plLinks.length ? `
+                    <div class="vendor-links">
+                      ${plLinks.map((pl, idx) => `<a class="btn btn-soft btn-sm" href="${esc(pl.url)}" target="_blank" rel="noopener noreferrer">${esc(formatPricelistLabel(pl, idx, plLinks.length))} &#8599;</a>`).join('')}
+                    </div>
+                  ` : ''}
                   <div class="vendor-links" style="margin-top:auto; padding-top:6px;">
                     ${wa ? `<a class="btn btn-sage btn-sm" href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a>` : ''}
                     ${ig ? `<a class="btn btn-soft btn-sm" href="https://instagram.com/${encodeURIComponent(ig)}" target="_blank" rel="noopener">Instagram</a>` : ''}
-                    ${plUrl ? `<a class="btn btn-soft btn-sm" href="${esc(plUrl)}" target="_blank" rel="noopener">Link Pricelist</a>` : ''}
                     <span style="flex:1;"></span>
                     <button class="btn-icon" data-edit-vendor="${esc(v.id)}" title="Edit">&#9998;</button>
                     <button class="btn-icon del" data-del-vendor="${esc(v.id)}" title="Hapus">&#128465;</button>
@@ -2345,7 +2398,7 @@
                 <tbody>
                   ${list.map((v) => {
                     const wa = cleanWaPhone(v.phone);
-                    const plUrl = safeUrl(v.pricelistUrl);
+                    const plLinks = parsePricelistLinks(v.pricelistUrl);
                     return `
                       <tr>
                         <td>
@@ -2359,7 +2412,11 @@
                         </td>
                         <td>
                           <div style="font-weight:600;">${esc(v.priceRange || '—')}</div>
-                          ${plUrl ? `<a class="small" href="${esc(plUrl)}" target="_blank" rel="noopener">Buka Pricelist &#8599;</a>` : ''}
+                          ${plLinks.length ? `
+                            <div style="display:flex; flex-direction:column; gap:2px; margin-top:3px;">
+                              ${plLinks.map((pl, idx) => `<a class="small" href="${esc(pl.url)}" target="_blank" rel="noopener noreferrer">${esc(formatPricelistLabel(pl, idx, plLinks.length))} &#8599;</a>`).join('')}
+                            </div>
+                          ` : ''}
                         </td>
                         <td><span class="badge ${vendorStatusBadge(v.status)}">${esc(v.status || 'Survei')}</span></td>
                         <td class="text-right" style="white-space:nowrap;">
@@ -2396,8 +2453,20 @@
 
   function openVendorModal(item = null) {
     const categories = getSettingsList('vendorCategories', ['Venue', 'Catering', 'Dekorasi', 'MUA & Attire', 'Fotografi & Video', 'Wedding Organizer', 'Lain-lain']);
+    const existingLinks = parsePricelistLinks(item ? item.pricelistUrl : '');
+    const initialRows = existingLinks.length ? existingLinks : [{ label: '', url: '' }];
+
+    const renderPlRowHtml = (pl = { label: '', url: '' }) => `
+      <div class="pl-link-row">
+        <input class="input" data-pl-label placeholder="Label (opsional, mis: Akad)" value="${esc(pl.label || '')}" />
+        <input class="input" data-pl-url placeholder="https://drive.google.com/..." value="${esc(pl.url || '')}" />
+        <button type="button" class="btn-icon del" data-pl-remove title="Hapus link">&times;</button>
+      </div>
+    `;
+
     openModal({
       title: item ? 'Edit Vendor' : 'Tambah Vendor',
+      large: true,
       body: `
         <form id="m-vendor-form">
           <div class="form-row">
@@ -2434,14 +2503,17 @@
               </select>
             </div>
           </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label class="form-label">Kisaran / Ringkasan Pricelist</label>
-              <input class="input" name="priceRange" value="${esc(item ? item.priceRange : '')}" placeholder="Rp 15jt – 22jt" />
+          <div class="form-group">
+            <label class="form-label">Kisaran / Ringkasan Pricelist</label>
+            <input class="input" name="priceRange" value="${esc(item ? item.priceRange : '')}" placeholder="Rp 15jt – 22jt" />
+          </div>
+          <div class="form-group">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+              <label class="form-label" style="margin-bottom:0;">Link Pricelist (bisa lebih dari 1)</label>
+              <button type="button" class="btn btn-soft btn-sm" id="btn-add-pl-row">+ Tambah Link</button>
             </div>
-            <div class="form-group">
-              <label class="form-label">Link Pricelist (Drive/PDF/Web)</label>
-              <input class="input" name="pricelistUrl" value="${esc(item ? item.pricelistUrl : '')}" placeholder="https://..." />
+            <div id="m-vendor-pl-list" class="vendor-pl-list">
+              ${initialRows.map(renderPlRowHtml).join('')}
             </div>
           </div>
           <div class="form-group">
@@ -2451,10 +2523,44 @@
         </form>
       `,
       submitText: item ? 'Simpan Perubahan' : 'Tambahkan Vendor',
+      onOpen: () => {
+        const listEl = $('#m-vendor-pl-list');
+        const bindRemove = (rowEl) => {
+          const btn = $('[data-pl-remove]', rowEl);
+          if (!btn) return;
+          btn.addEventListener('click', () => {
+            if ($$('.pl-link-row', listEl).length <= 1) {
+              $('[data-pl-label]', rowEl).value = '';
+              $('[data-pl-url]', rowEl).value = '';
+            } else {
+              rowEl.remove();
+            }
+          });
+        };
+        $$('.pl-link-row', listEl).forEach(bindRemove);
+        $('#btn-add-pl-row').addEventListener('click', () => {
+          const wrap = document.createElement('div');
+          wrap.innerHTML = renderPlRowHtml();
+          const newRow = wrap.firstElementChild;
+          listEl.appendChild(newRow);
+          bindRemove(newRow);
+          const urlInp = $('[data-pl-url]', newRow);
+          if (urlInp) urlInp.focus();
+        });
+      },
       onSubmit: async () => {
         const form = $('#m-vendor-form');
         if (!form.reportValidity()) return false;
         const fd = new FormData(form);
+        const rawLinks = $$('.pl-link-row', form).map((row) => ({
+          label: $('[data-pl-label]', row).value.trim(),
+          url: $('[data-pl-url]', row).value.trim(),
+        }));
+        const invalidLink = rawLinks.find((l) => l.url && !safeUrl(l.url));
+        if (invalidLink) {
+          toast(`Link pricelist tidak valid: "${invalidLink.url}"`, 'error');
+          return false;
+        }
         await upsertItem('vendors', {
           id: item ? item.id : undefined,
           createdAt: item ? item.createdAt : undefined,
@@ -2465,7 +2571,7 @@
           instagram: fd.get('instagram').trim(),
           status: fd.get('status'),
           priceRange: fd.get('priceRange').trim(),
-          pricelistUrl: fd.get('pricelistUrl').trim(),
+          pricelistUrl: serializePricelistLinks(rawLinks),
           notes: fd.get('notes').trim(),
         });
         toast(item ? 'Data vendor diperbarui.' : 'Vendor ditambahkan.', 'success');
