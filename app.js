@@ -54,6 +54,7 @@
       txSearch: '',
       ganttScale: 'month', // 'week' | 'month'
       ganttStatusFilter: '',
+      ganttCatFilter: '',
       savingsOwnerFilter: '',
       guestSearch: '',
       guestCatFilter: '',
@@ -262,13 +263,13 @@
   function createDefaultDemoData() {
     const now = new Date().toISOString();
     const today = todayISO();
-    const wedding = addDays(today, 180);
+    const wedding = '2028-06-24';
     return {
       settings: {
         coupleTitle: 'Raka & Nisa',
         groomName: 'Raka',
         brideName: 'Nisa',
-        weddingDate: wedding,
+        weddingDate: '',
         savingsTargetMode: 'budget',
         savingsTargetManual: '160000000',
         budgetCategories: [
@@ -308,13 +309,100 @@
         { id: 'tx-4', planId: 'bp-7', date: addDays(today, -3), amount: 6500000, payer: 'Pria', description: 'DP Pembuatan Cincin Kawin', createdAt: now, updatedAt: now },
       ],
       timeline: [
-        { id: 'tl-1', title: 'Riset & Booking Venue', category: 'Venue', pic: 'Bersama', startDate: addDays(today, -32), endDate: addDays(today, 6), progress: 85, status: 'Berjalan', notes: 'Sudah DP, sisa finalisasi menu', createdAt: now, updatedAt: now },
-        { id: 'tl-2', title: 'Pilih & DP WO, MUA, Dekorasi', category: 'Vendor', pic: 'Bersama', startDate: addDays(today, -14), endDate: addDays(today, 32), progress: 50, status: 'Berjalan', notes: 'Cek portofolio dekor pastel', createdAt: now, updatedAt: now },
-        { id: 'tl-3', title: 'Medical Checkup Pra-Nikah', category: 'Kesehatan', pic: 'Bersama', startDate: addDays(today, 18), endDate: addDays(today, 48), progress: 0, status: 'Belum Mulai', notes: 'Jadwalkan di lab/puskesmas', createdAt: now, updatedAt: now },
-        { id: 'tl-4', title: 'Urus Surat N1–N4 & Daftar KUA', category: 'Administrasi', pic: 'Pria', startDate: addDays(today, 70), endDate: addDays(today, 118), progress: 0, status: 'Belum Mulai', notes: 'Pastikan berkas lengkap', createdAt: now, updatedAt: now },
-        { id: 'tl-5', title: 'Fitting Busana & Food Tasting', category: 'Persiapan', pic: 'Wanita', startDate: addDays(today, 105), endDate: addDays(today, 142), progress: 0, status: 'Belum Mulai', notes: 'Ajak orang tua', createdAt: now, updatedAt: now },
-        { id: 'tl-6', title: 'Finalisasi Tamu & Sebar Undangan', category: 'Tamu', pic: 'Bersama', startDate: addDays(today, 130), endDate: addDays(today, 166), progress: 0, status: 'Belum Mulai', notes: 'Kirim digital & cetak VIP', createdAt: now, updatedAt: now },
-        { id: 'tl-7', title: 'Technical Meeting & Gladi Resik', category: 'Hari-H', pic: 'WO', startDate: addDays(today, 167), endDate: addDays(today, 178), progress: 0, status: 'Belum Mulai', notes: 'H-7 bersama seluruh vendor', createdAt: now, updatedAt: now },
+        { id: "tl-01", title: "Sepakati niat, visi, dan target waktu menikah", category: "Perencanaan & Keuangan", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Tempat tinggal, anak, karier, agama/ibadah, peran di rumah", createdAt: now, updatedAt: now },
+        { id: "tl-02", title: "Terbuka soal keuangan berdua", category: "Perencanaan & Keuangan", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Penghasilan, utang, cicilan, tanggungan keluarga, kebiasaan belanja", createdAt: now, updatedAt: now },
+        { id: "tl-03", title: "Bicara terbuka soal riwayat kesehatan", category: "Kesehatan & Pra-nikah", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Penyakit keluarga/keturunan, kondisi kronis", createdAt: now, updatedAt: now },
+        { id: "tl-04", title: "Perkenalan ke keluarga dan minta restu", category: "Keluarga, Lamaran & Adat", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Pahami adat dan harapan kedua keluarga", createdAt: now, updatedAt: now },
+        { id: "tl-05", title: "Cek status dokumen kependudukan", category: "Berkas & Administrasi", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Samakan ejaan nama, tanggal lahir, nama orang tua di KTP, KK, akta lahir, ijazah, paspor", createdAt: now, updatedAt: now },
+        { id: "tl-06", title: "Perbaiki data dokumen yang berbeda", category: "Berkas & Administrasi", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Bisa butuh Dukcapil atau penetapan pengadilan, jadi mulai awal", createdAt: now, updatedAt: now },
+        { id: "tl-07", title: "Susun anggaran total dan pembagian biaya", category: "Perencanaan & Keuangan", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Sepakati porsi pasangan dan keluarga; sisihkan dana cadangan sekitar 10%", createdAt: now, updatedAt: now },
+        { id: "tl-08", title: "Buka rekening/pos tabungan khusus nikah", category: "Perencanaan & Keuangan", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Tetapkan setoran bulanan dan pencatatan pengeluaran", createdAt: now, updatedAt: now },
+        { id: "tl-09", title: "Tentukan konsep, adat, dan skala acara", category: "Perencanaan & Keuangan", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Intimate atau resepsi besar; indoor/outdoor; adat", createdAt: now, updatedAt: now },
+        { id: "tl-10", title: "Buat daftar tamu kasar", category: "Tamu, Acara & Logistik", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Menentukan ukuran venue dan katering", createdAt: now, updatedAt: now },
+        { id: "tl-11", title: "Tentukan waktu lamaran dan kisaran tanggal akad", category: "Keluarga, Lamaran & Adat", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Perhatikan hari baik (jika dipakai), libur, musim hujan, Ramadan", createdAt: now, updatedAt: now },
+        { id: "tl-12", title: "Survei venue", category: "Vendor & Venue", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Kapasitas, parkir, akses lansia, listrik, rencana hujan, jam sewa", createdAt: now, updatedAt: now },
+        { id: "tl-13", title: "Pilih dan DP venue", category: "Vendor & Venue", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Baca syarat pembatalan, jadwal ulang, biaya tambahan", createdAt: now, updatedAt: now },
+        { id: "tl-14", title: "Putuskan pakai wedding organizer atau tidak", category: "Vendor & Venue", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "WO penuh, WO hari-H, atau panitia keluarga", createdAt: now, updatedAt: now },
+        { id: "tl-15", title: "Tentukan susunan tim lamaran", category: "Keluarga, Lamaran & Adat", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Juru bicara kedua pihak, pembawa hantaran, MC", createdAt: now, updatedAt: now },
+        { id: "tl-16", title: "Pertemuan keluarga awal (penjajakan)", category: "Keluarga, Lamaran & Adat", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Sepakati tanggal lamaran, jumlah rombongan, adat", createdAt: now, updatedAt: now },
+        { id: "tl-17", title: "Siapkan cincin lamaran", category: "Keluarga, Lamaran & Adat", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Ukur jari; simpan nota dan sertifikat", createdAt: now, updatedAt: now },
+        { id: "tl-18", title: "Siapkan hantaran, busana, dekor, konsumsi, dokumentasi lamaran", category: "Keluarga, Lamaran & Adat", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Sesuai kesepakatan dan adat", createdAt: now, updatedAt: now },
+        { id: "tl-19", title: "Acara lamaran", category: "Keluarga, Lamaran & Adat", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Bahas tanggal, mahar, tempat, pembagian tugas dan biaya", createdAt: now, updatedAt: now },
+        { id: "tl-20", title: "Kunci tanggal akad dan resepsi", category: "Keluarga, Lamaran & Adat", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Perbarui tanggal akad di menu Akses/Timeline", createdAt: now, updatedAt: now },
+        { id: "tl-21", title: "Pilih dan DP katering", category: "Vendor & Venue", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Minta test food; hitung porsi dari undangan x perkiraan yang hadir", createdAt: now, updatedAt: now },
+        { id: "tl-22", title: "Pilih dan DP fotografer dan videografer", category: "Vendor & Venue", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Cek portofolio utuh, jam kerja, batas waktu hasil", createdAt: now, updatedAt: now },
+        { id: "tl-23", title: "Pilih dan DP MUA", category: "Vendor & Venue", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Akad dan resepsi; termasuk keluarga atau tidak", createdAt: now, updatedAt: now },
+        { id: "tl-24", title: "Pilih dan DP dekorasi", category: "Vendor & Venue", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Pelaminan, meja akad, penerima tamu, bunga", createdAt: now, updatedAt: now },
+        { id: "tl-25", title: "Pilih MC, hiburan, sound system", category: "Vendor & Venue", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Cek daya listrik venue", createdAt: now, updatedAt: now },
+        { id: "tl-26", title: "Mulai rawat kesehatan dan kebugaran", category: "Kesehatan & Pra-nikah", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Tidur, olahraga, gizi, berhenti merokok", createdAt: now, updatedAt: now },
+        { id: "tl-27", title: "Periksa gigi", category: "Kesehatan & Pra-nikah", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Selesaikan tambal/behel/scaling jauh sebelum hari H", createdAt: now, updatedAt: now },
+        { id: "tl-28", title: "Konsultasi vaksinasi (HPV, hepatitis B, MR, Td)", category: "Kesehatan & Pra-nikah", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "HPV dan hepatitis B butuh beberapa dosis selama berbulan-bulan; dokter yang menentukan", createdAt: now, updatedAt: now },
+        { id: "tl-29", title: "Cek asuransi/BPJS kedua pihak", category: "Berkas & Administrasi", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Status aktif, rencana perubahan data keluarga setelah nikah", createdAt: now, updatedAt: now },
+        { id: "tl-30", title: "Tentukan mahar", category: "KUA, Agama & Hukum", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Disepakati calon istri", createdAt: now, updatedAt: now },
+        { id: "tl-31", title: "Pesan/jahit busana akad dan resepsi", category: "Busana & Dokumentasi", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Pengantin, orang tua, saudara, panitia", createdAt: now, updatedAt: now },
+        { id: "tl-32", title: "Bagikan kain seragam keluarga dan bridesmaid", category: "Busana & Dokumentasi", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Beri tenggat jahit", createdAt: now, updatedAt: now },
+        { id: "tl-33", title: "Pesan cincin kawin", category: "Busana & Dokumentasi", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Pria Muslim umumnya menghindari emas", createdAt: now, updatedAt: now },
+        { id: "tl-34", title: "Rencanakan tempat tinggal setelah menikah", category: "Perencanaan & Keuangan", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Sewa, KPR, atau bersama orang tua", createdAt: now, updatedAt: now },
+        { id: "tl-35", title: "Konsultasi perjanjian perkawinan (opsional)", category: "KUA, Agama & Hukum", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Harta, utang, usaha, aset. Lewat notaris", createdAt: now, updatedAt: now },
+        { id: "tl-36", title: "Rencanakan bulan madu dan cuti", category: "Perencanaan & Keuangan", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Cek masa berlaku paspor/visa jika ke luar negeri", createdAt: now, updatedAt: now },
+        { id: "tl-37", title: "Booking transportasi dan penginapan keluarga", category: "Tamu, Acara & Logistik", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Untuk tamu luar kota dan mobil pengantin", createdAt: now, updatedAt: now },
+        { id: "tl-38", title: "Tentukan wali nikah dan dua saksi (Muslim)", category: "KUA, Agama & Hukum", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Cek urutan wali nasab; jika bermasalah, konsultasi KUA", createdAt: now, updatedAt: now },
+        { id: "tl-39", title: "Izin atasan", category: "Berkas & Administrasi", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Bersyarat. Prosesnya bisa lama", createdAt: now, updatedAt: now },
+        { id: "tl-40", title: "Cek status gizi: IMT, lingkar lengan atas (LiLA), Hb", category: "Kesehatan & Pra-nikah", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Deteksi dini kurang gizi, obesitas, anemia supaya sempat diperbaiki", createdAt: now, updatedAt: now },
+        { id: "tl-41", title: "Konsultasi prakonsepsi bila ada penyakit kronis atau minum obat rutin", category: "Kesehatan & Pra-nikah", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Mis. diabetes, epilepsi, tiroid, hipertensi. Jangan hentikan obat tanpa dokter", createdAt: now, updatedAt: now },
+        { id: "tl-42", title: "Olahraga rutin dan tidur cukup", category: "Kesehatan & Pra-nikah", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Sekitar 150 menit per minggu; tidur 7–9 jam", createdAt: now, updatedAt: now },
+        { id: "tl-43", title: "Konseling pranikah: komunikasi, konflik, peran, keuangan", category: "Kesehatan & Pra-nikah", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Psikolog/konselor atau lembaga agama", createdAt: now, updatedAt: now },
+        { id: "tl-44", title: "Bentuk panitia keluarga", category: "Tamu, Acara & Logistik", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Penerima tamu, konsumsi, keamanan, angpao, dokumen, P3K", createdAt: now, updatedAt: now },
+        { id: "tl-45", title: "Foto prewedding (opsional)", category: "Busana & Dokumentasi", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Cek izin dan biaya lokasi", createdAt: now, updatedAt: now },
+        { id: "tl-46", title: "Finalkan daftar tamu dan alamat", category: "Tamu, Acara & Logistik", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Pisahkan undangan akad dan resepsi", createdAt: now, updatedAt: now },
+        { id: "tl-47", title: "Desain undangan cetak/digital", category: "Tamu, Acara & Logistik", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Periksa nama, gelar, tanggal, peta, RSVP", createdAt: now, updatedAt: now },
+        { id: "tl-48", title: "Pesan souvenir", category: "Vendor & Venue", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Lebihkan sekitar 10%", createdAt: now, updatedAt: now },
+        { id: "tl-49", title: "Sepakati rencana kehamilan dan KB", category: "Kesehatan & Pra-nikah", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Langsung program atau menunda; bila menunda, pilih metode dengan nakes sebelum menikah", createdAt: now, updatedAt: now },
+        { id: "tl-50", title: "Pemeriksaan kesehatan calon pengantin", category: "Kesehatan & Pra-nikah", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Puskesmas/klinik/RS. Fisik, tensi, gizi, konseling; minta surat keterangan sehat untuk KUA", createdAt: now, updatedAt: now },
+        { id: "tl-51", title: "Tes lab pranikah", category: "Kesehatan & Pra-nikah", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Umumnya: Hb, golongan darah & rhesus, gula darah, HIV, sifilis, hepatitis B; thalassemia jika disarankan", createdAt: now, updatedAt: now },
+        { id: "tl-52", title: "Skrining dan imunisasi tetanus-difteri (Td)", category: "Kesehatan & Pra-nikah", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Sesuai status imunisasi, terutama calon istri", createdAt: now, updatedAt: now },
+        { id: "tl-53", title: "Konsultasi reproduksi dan rencana kehamilan", category: "Kesehatan & Pra-nikah", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Termasuk KB, asam folat, kesehatan mental", createdAt: now, updatedAt: now },
+        { id: "tl-54", title: "Daftar dan isi skrining Elsimil", category: "Kesehatan & Pra-nikah", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Aplikasi pendampingan catin. Tanyakan KUA apakah sertifikatnya diminta", createdAt: now, updatedAt: now },
+        { id: "tl-55", title: "Minta surat pengantar nikah di kelurahan/desa (N1–N4)", category: "Berkas & Administrasi", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Tanyakan masa berlaku dan berkas yang diminta", createdAt: now, updatedAt: now },
+        { id: "tl-56", title: "Siapkan KTP, KK, akta lahir (asli + fotokopi)", category: "Berkas & Administrasi", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Kedua calon", createdAt: now, updatedAt: now },
+        { id: "tl-57", title: "Siapkan KTP/data orang tua, wali, dan saksi", category: "Berkas & Administrasi", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Fotokopi; buku nikah orang tua bila diminta KUA setempat", createdAt: now, updatedAt: now },
+        { id: "tl-58", title: "Siapkan pas foto", category: "Berkas & Administrasi", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Ukuran, jumlah, dan warna latar tanyakan ke KUA", createdAt: now, updatedAt: now },
+        { id: "tl-59", title: "Formulir persetujuan calon pengantin", category: "Berkas & Administrasi", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Wajib untuk KUA", createdAt: now, updatedAt: now },
+        { id: "tl-60", title: "Surat rekomendasi nikah dari KUA domisili", category: "KUA, Agama & Hukum", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Bersyarat: akad di luar kecamatan tempat tinggal", createdAt: now, updatedAt: now },
+        { id: "tl-61", title: "Mulai asam folat 400 mcg per hari (calon istri)", category: "Kesehatan & Pra-nikah", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Minimal 1 bulan sebelum mungkin hamil, lanjut saat hamil. Riwayat cacat tabung saraf, obat epilepsi, diabetes: tanya dokter, dosis bisa beda", createdAt: now, updatedAt: now },
+        { id: "tl-62", title: "Tablet tambah darah (TTD) sesuai anjuran puskesmas", category: "Kesehatan & Pra-nikah", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "TTD umumnya sudah berisi asam folat 400 mcg. Jangan dobel dengan suplemen lain tanpa tanya nakes", createdAt: now, updatedAt: now },
+        { id: "tl-63", title: "Perbaiki pola makan", category: "Kesehatan & Pra-nikah", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Protein, sayur hijau, kacang-kacangan, buah; batasi gula, garam, gorengan", createdAt: now, updatedAt: now },
+        { id: "tl-64", title: "Catat siklus haid", category: "Kesehatan & Pra-nikah", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Berguna untuk konsultasi, perencanaan kehamilan, dan memilih tanggal", createdAt: now, updatedAt: now },
+        { id: "tl-65", title: "Daftar kehendak nikah di KUA / SIMKAH", category: "KUA, Agama & Hukum", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Batas akhir 10 hari kerja sebelum akad. Daftar online: bawa berkas ke KUA maks. 15 hari kerja", createdAt: now, updatedAt: now },
+        { id: "tl-66", title: "Bayar biaya nikah jika akad di luar KUA atau di luar jam kerja", category: "KUA, Agama & Hukum", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Rp600.000 via kode billing. Di KUA pada jam kerja: gratis. Cek ulang", createdAt: now, updatedAt: now },
+        { id: "tl-67", title: "Ikuti bimbingan perkawinan (wajib) dan ambil sertifikat", category: "KUA, Agama & Hukum", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Jadwal dari KUA", createdAt: now, updatedAt: now },
+        { id: "tl-68", title: "Edukasi kesehatan reproduksi dan hubungan suami istri", category: "Kesehatan & Pra-nikah", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Persetujuan, kebersihan, infeksi menular, kapan perlu ke dokter", createdAt: now, updatedAt: now },
+        { id: "tl-69", title: "Sebar undangan", category: "Tamu, Acara & Logistik", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Sekitar 4–6 minggu sebelumnya; tamu jauh diberi kabar lebih awal", createdAt: now, updatedAt: now },
+        { id: "tl-70", title: "Test makeup dan fitting pertama", category: "Busana & Dokumentasi", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Coba dengan sepatu dan aksesori", createdAt: now, updatedAt: now },
+        { id: "tl-71", title: "Pemeriksaan nikah di KUA", category: "KUA, Agama & Hukum", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Hadir: kedua calon dan wali", createdAt: now, updatedAt: now },
+        { id: "tl-72", title: "Tanda tangani perjanjian perkawinan di notaris (jika dipakai)", category: "KUA, Agama & Hukum", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Sebelum akad, lalu catatkan ke KUA", createdAt: now, updatedAt: now },
+        { id: "tl-73", title: "Beli/siapkan seserahan", category: "Keluarga, Lamaran & Adat", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Sesuai kesepakatan", createdAt: now, updatedAt: now },
+        { id: "tl-74", title: "Susun rundown detail", category: "Tamu, Acara & Logistik", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Menit per menit, penanggung jawab tiap sesi", createdAt: now, updatedAt: now },
+        { id: "tl-75", title: "Siapkan daftar foto wajib dan playlist", category: "Busana & Dokumentasi", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Urutan foto keluarga; lagu masuk pengantin", createdAt: now, updatedAt: now },
+        { id: "tl-76", title: "Urus izin keramaian/parkir/RT-RW bila diperlukan", category: "Tamu, Acara & Logistik", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Terutama acara di rumah atau menutup jalan", createdAt: now, updatedAt: now },
+        { id: "tl-77", title: "Fitting terakhir", category: "Busana & Dokumentasi", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "", createdAt: now, updatedAt: now },
+        { id: "tl-78", title: "Konfirmasi RSVP dan jumlah porsi final", category: "Tamu, Acara & Logistik", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Kirim ke katering sesuai tenggat kontrak", createdAt: now, updatedAt: now },
+        { id: "tl-79", title: "Technical meeting semua vendor dan panitia", category: "Vendor & Venue", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Jam loading, kontak, rencana cadangan", createdAt: now, updatedAt: now },
+        { id: "tl-80", title: "Latihan ijab kabul", category: "KUA, Agama & Hukum", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Sertakan wali", createdAt: now, updatedAt: now },
+        { id: "tl-81", title: "Lunasi vendor sesuai kontrak", category: "Perencanaan & Keuangan", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Simpan bukti bayar", createdAt: now, updatedAt: now },
+        { id: "tl-82", title: "Siapkan amplop tip dan uang tunai darurat", category: "Perencanaan & Keuangan", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Tunjuk pemegang", createdAt: now, updatedAt: now },
+        { id: "tl-83", title: "Siapkan tas darurat", category: "Tamu, Acara & Logistik", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Obat pribadi, peniti, jarum-benang, tisu, charger, plester, baju ganti", createdAt: now, updatedAt: now },
+        { id: "tl-84", title: "Kemas dokumen, mahar, cincin, seserahan", category: "Tamu, Acara & Logistik", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Satu penanggung jawab tepercaya", createdAt: now, updatedAt: now },
+        { id: "tl-85", title: "Pengajian pra-nikah (opsional)", category: "Keluarga, Lamaran & Adat", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Opsional, sesuai adat", createdAt: now, updatedAt: now },
+        { id: "tl-86", title: "Istirahat cukup, makan teratur, serahkan urusan ke panitia", category: "Kesehatan & Pra-nikah", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Hindari perawatan kulit baru", createdAt: now, updatedAt: now },
+        { id: "tl-87", title: "Hari H: akad", category: "Tamu, Acara & Logistik", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Bawa KTP asli; cek nama di buku nikah sebelum tanda tangan", createdAt: now, updatedAt: now },
+        { id: "tl-88", title: "Hari H: resepsi", category: "Tamu, Acara & Logistik", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Panitia pegang angpao, hadiah, dan barang sewaan", createdAt: now, updatedAt: now },
+        { id: "tl-89", title: "Terima dan periksa Buku Nikah (Muslim)", category: "Berkas & Administrasi", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Diserahkan setelah akad, paling lambat 7 hari kerja", createdAt: now, updatedAt: now },
+        { id: "tl-90", title: "Kembalikan sewaan, pelunasan akhir, evaluasi vendor", category: "Vendor & Venue", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "", createdAt: now, updatedAt: now },
+        { id: "tl-91", title: "Ucapan terima kasih ke keluarga, panitia, tamu", category: "Keluarga, Lamaran & Adat", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "", createdAt: now, updatedAt: now },
+        { id: "tl-92", title: "Perbarui status di KK dan KTP", category: "Berkas & Administrasi", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Buat KK baru; bawa buku nikah", createdAt: now, updatedAt: now },
+        { id: "tl-93", title: "Perbarui BPJS, data kantor, NPWP, bank, asuransi, ahli waris", category: "Berkas & Administrasi", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Sesuai kebutuhan", createdAt: now, updatedAt: now },
+        { id: "tl-94", title: "Ambil hasil foto/video dan cadangkan", category: "Busana & Dokumentasi", pic: "Bersama", startDate: "", endDate: "", progress: 0, status: 'Belum Mulai', notes: "Simpan juga pindaian buku nikah", createdAt: now, updatedAt: now },
       ],
       savings: [
         { id: 'sv-1', date: addDays(today, -60), owner: 'Pria', amount: 18000000, method: 'Transfer Rek. Bersama', notes: 'Setoran awal bulan 1', createdAt: now, updatedAt: now },
@@ -1395,6 +1483,129 @@
   }
 
   // ==================== 3. TIMELINE ====================
+  const TIMELINE_CATEGORIES = [
+    'Perencanaan & Keuangan',
+    'Keluarga, Lamaran & Adat',
+    'Berkas & Administrasi',
+    'KUA, Agama & Hukum',
+    'Kesehatan & Pra-nikah',
+    'Vendor & Venue',
+    'Busana & Dokumentasi',
+    'Tamu, Acara & Logistik',
+  ];
+
+  const TIMELINE_BAR_PALETTE = {
+    'Perencanaan & Keuangan': { bg: '#ebe3fa', color: '#4c328f' },
+    'Keluarga, Lamaran & Adat': { bg: '#f7dce5', color: '#7a2c48' },
+    'Berkas & Administrasi': { bg: '#fcf0d1', color: '#7a5d10' },
+    'KUA, Agama & Hukum': { bg: '#dff1e7', color: '#225e3e' },
+    'Kesehatan & Pra-nikah': { bg: '#d9f2f0', color: '#216964' },
+    'Vendor & Venue': { bg: '#fcead9', color: '#8a4c1b' },
+    'Busana & Dokumentasi': { bg: '#f9e0f2', color: '#783067' },
+    'Tamu, Acara & Logistik': { bg: '#deecfc', color: '#244e85' },
+  };
+
+  function addMonthsISO(dateStr, months) {
+    const d = parseDate(dateStr);
+    if (!d) return '';
+    const targetMonth = d.getMonth() + months;
+    const y = d.getFullYear() + Math.floor(targetMonth / 12);
+    const m = ((targetMonth % 12) + 12) % 12;
+    const maxDay = new Date(y, m + 1, 0).getDate();
+    return toISO(new Date(y, m, Math.min(d.getDate(), maxDay)));
+  }
+
+  const TIMELINE_DEFAULT_PHASES = {"tl-01": "H-18 bln", "tl-02": "H-18 bln", "tl-03": "H-18 bln", "tl-04": "H-18 bln", "tl-05": "H-18 bln", "tl-06": "H-17 bln", "tl-07": "H-17 bln", "tl-08": "H-17 bln", "tl-09": "H-16 bln", "tl-10": "H-16 bln", "tl-11": "H-15 bln", "tl-12": "H-15 bln", "tl-13": "H-14 bln", "tl-14": "H-14 bln", "tl-15": "H-13 bln", "tl-16": "H-13 bln", "tl-17": "H-13 bln", "tl-18": "H-13 bln", "tl-19": "H-12 bln", "tl-20": "H-12 bln", "tl-21": "H-11 bln", "tl-22": "H-11 bln", "tl-23": "H-10 bln", "tl-24": "H-10 bln", "tl-25": "H-9 bln", "tl-26": "H-9 bln", "tl-27": "H-9 bln", "tl-28": "H-9 bln", "tl-29": "H-8 bln", "tl-30": "H-8 bln", "tl-31": "H-8 bln", "tl-32": "H-7 bln", "tl-33": "H-7 bln", "tl-34": "H-6 bln", "tl-35": "H-6 bln", "tl-36": "H-6 bln", "tl-37": "H-6 bln", "tl-38": "H-6 bln", "tl-39": "H-6 bln", "tl-40": "H-6 bln", "tl-41": "H-6 bln", "tl-42": "H-6 bln", "tl-43": "H-6 bln", "tl-44": "H-5 bln", "tl-45": "H-5 bln", "tl-46": "H-4 bln", "tl-47": "H-4 bln", "tl-48": "H-4 bln", "tl-49": "H-4 bln", "tl-50": "H-3 bln", "tl-51": "H-3 bln", "tl-52": "H-3 bln", "tl-53": "H-3 bln", "tl-54": "H-3 bln", "tl-55": "H-3 bln", "tl-56": "H-3 bln", "tl-57": "H-3 bln", "tl-58": "H-3 bln", "tl-59": "H-3 bln", "tl-60": "H-3 bln", "tl-61": "H-3 bln", "tl-62": "H-3 bln", "tl-63": "H-3 bln", "tl-64": "H-3 bln", "tl-65": "H-2 bln", "tl-66": "H-2 bln", "tl-67": "H-2 bln", "tl-68": "H-2 bln", "tl-69": "H-6 minggu", "tl-70": "H-6 minggu", "tl-71": "H-1 bln", "tl-72": "H-1 bln", "tl-73": "H-1 bln", "tl-74": "H-1 bln", "tl-75": "H-1 bln", "tl-76": "H-1 bln", "tl-77": "H-2 minggu", "tl-78": "H-2 minggu", "tl-79": "H-2 minggu", "tl-80": "H-1 minggu", "tl-81": "H-1 minggu", "tl-82": "H-1 minggu", "tl-83": "H-1 minggu", "tl-84": "H-3 hari", "tl-85": "H-2 hari", "tl-86": "H-1", "tl-87": "H", "tl-88": "H", "tl-89": "H+1 minggu", "tl-90": "H+1 minggu", "tl-91": "H+2 minggu", "tl-92": "H+1 bln", "tl-93": "H+1 bln", "tl-94": "H+2 bln"};
+
+  function computeDatesFromPhaseTag(task, weddingDate) {
+    if (!weddingDate) return null;
+    const fromId = task && task.id ? TIMELINE_DEFAULT_PHASES[task.id] : '';
+    const m = String((task && task.notes) || '').match(/\[([^\]]+)\]/);
+    const tag = (fromId || (m ? m[1] : '')).trim();
+    if (!tag) return null;
+
+    let match = tag.match(/^H-(\d+)\s*bln$/i);
+    if (match) {
+      const n = Number(match[1]);
+      if (n === 1) {
+        const end = addDays(weddingDate, -30);
+        return { startDate: addDays(end, -30), endDate: end };
+      }
+      return { startDate: addMonthsISO(weddingDate, -(n + 1)), endDate: addMonthsISO(weddingDate, -n) };
+    }
+    match = tag.match(/^H\+(\d+)\s*bln$/i);
+    if (match) {
+      const n = Number(match[1]);
+      return {
+        startDate: n === 1 ? addDays(weddingDate, 1) : addMonthsISO(weddingDate, n - 1),
+        endDate: addMonthsISO(weddingDate, n),
+      };
+    }
+    match = tag.match(/^H-(\d+)\s*minggu$/i);
+    if (match) {
+      const days = Number(match[1]) * 7;
+      const end = addDays(weddingDate, -days);
+      return { startDate: addDays(end, -7), endDate: end };
+    }
+    match = tag.match(/^H\+(\d+)\s*minggu$/i);
+    if (match) {
+      const n = Number(match[1]);
+      const days = n * 7;
+      return {
+        startDate: n === 1 ? addDays(weddingDate, 1) : addDays(weddingDate, (n - 1) * 7 + 1),
+        endDate: addDays(weddingDate, days),
+      };
+    }
+    match = tag.match(/^H-(\d+)(?:\s*hari)?$/i);
+    if (match) {
+      const d = addDays(weddingDate, -Number(match[1]));
+      return { startDate: d, endDate: d };
+    }
+    if (/^H$/i.test(tag)) {
+      return { startDate: weddingDate, endDate: weddingDate };
+    }
+    return null;
+  }
+
+  async function applyWeddingDateToTimeline(oldDate, newDate) {
+    if (!newDate) return 0;
+    const hasDelta = Boolean(oldDate && oldDate !== newDate);
+    const deltaDays = hasDelta ? diffDays(oldDate, newDate) : 0;
+    const nowIso = new Date().toISOString();
+
+    const updatedRows = (state.data.timeline || []).map((t) => {
+      let s = t.startDate || '';
+      let e = t.endDate || '';
+      if (!s && !e) {
+        const calc = computeDatesFromPhaseTag(t, newDate);
+        if (calc) {
+          s = calc.startDate;
+          e = calc.endDate;
+        }
+      } else if (deltaDays) {
+        if (s) s = addDays(s, deltaDays);
+        if (e) e = addDays(e, deltaDays);
+      }
+      const prog = computeTimelineProgress({ startDate: s, endDate: e, status: t.status });
+      return Object.assign({}, t, { startDate: s, endDate: e, progress: prog, updatedAt: nowIso });
+    });
+
+    if (state.mode === 'demo') {
+      state.data.timeline = updatedRows;
+      saveDemoData();
+      return updatedRows.filter((r) => r.startDate || r.endDate).length;
+    }
+
+    setSyncIndicator('syncing');
+    try {
+      const res = await apiCall({ action: 'bulkUpdateTimeline', records: updatedRows });
+      state.data.timeline = updatedRows;
+      return res.updated || updatedRows.filter((r) => r.startDate || r.endDate).length;
+    } finally {
+      setSyncIndicator('idle');
+    }
+  }
+
   function computeTimelineProgress(task) {
     if (!task) return 0;
     if (task.status === 'Selesai') return 100;
@@ -1412,10 +1623,19 @@
   function renderTimeline(el) {
     const items = [...state.data.timeline]
       .filter((t) => !state.ui.ganttStatusFilter || t.status === state.ui.ganttStatusFilter)
-      .sort((a, b) => (a.startDate || '').localeCompare(b.startDate || ''));
+      .filter((t) => !state.ui.ganttCatFilter || t.category === state.ui.ganttCatFilter)
+      .sort((a, b) => {
+        const da = a.startDate || '';
+        const db = b.startDate || '';
+        if (da && db) return da.localeCompare(db) || (a.id || '').localeCompare(b.id || '');
+        if (da && !db) return -1;
+        if (!da && db) return 1;
+        return (a.id || '').localeCompare(b.id || '');
+      });
 
     const today = todayISO();
-    const weddingDate = state.data.settings.weddingDate || addDays(today, 180);
+    const rawWeddingDate = state.data.settings.weddingDate || '';
+    const weddingDate = rawWeddingDate || addDays(today, 180);
 
     // Tentukan rentang kalender Gantt secara otomatis
     let minDate = addDays(today, -30);
@@ -1471,25 +1691,33 @@
     const todayX = Math.max(0, diffDays(minDate, today) * pxPerDay);
     const weddingX = Math.max(0, diffDays(minDate, weddingDate) * pxPerDay);
 
-    const barPalette = {
-      'Venue': { bg: '#f7dce5', color: '#7a2c48' },
-      'Vendor': { bg: '#ebe3fa', color: '#4c328f' },
-      'Kesehatan': { bg: '#d9f2f0', color: '#216964' },
-      'Administrasi': { bg: '#fcf0d1', color: '#7a5d10' },
-      'Persiapan': { bg: '#deecfc', color: '#244e85' },
-      'Tamu': { bg: '#fcead9', color: '#8a4c1b' },
-      'Hari-H': { bg: '#dff1e7', color: '#225e3e' },
-    };
+    const barPalette = TIMELINE_BAR_PALETTE;
 
     const doneCount = state.data.timeline.filter((t) => t.status === 'Selesai').length;
+    const catOptions = Array.from(new Set(TIMELINE_CATEGORIES.concat(state.data.timeline.map((t) => t.category).filter(Boolean))));
 
     el.innerHTML = `
+      <div class="card" style="padding:14px 18px; margin-bottom:14px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; background:linear-gradient(135deg, var(--pastel-rose-soft), var(--pastel-lavender-soft)); border-color:var(--pastel-rose);">
+        <div>
+          <div style="font-weight:700; font-size:13.5px; color:var(--text-main);">&#128141; Tanggal Akad Acuan Timeline</div>
+          <div class="small muted">Ubah tanggal akad di sini — seluruh ${state.data.timeline.length} kegiatan otomatis bergeser mengikuti Hari-H Anda.</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <input type="date" class="input" id="tl-anchor-date" value="${esc(rawWeddingDate)}" style="width:auto;" />
+          <button type="button" class="btn btn-primary btn-sm" id="btn-apply-anchor">Terapkan Tanggal</button>
+        </div>
+      </div>
+
       <div class="toolbar">
         <div class="toolbar-group">
           <div class="subtabs" style="margin-bottom:0;">
             <button class="subtab ${scale === 'month' ? 'active' : ''}" data-scale="month">Bulanan</button>
             <button class="subtab ${scale === 'week' ? 'active' : ''}" data-scale="week">Mingguan</button>
           </div>
+          <select class="select" id="gantt-cat-filter" style="max-width:230px;">
+            <option value="">Semua Kategori</option>
+            ${catOptions.map((c) => `<option value="${esc(c)}" ${state.ui.ganttCatFilter === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}
+          </select>
           <select class="select" id="gantt-status-filter">
             <option value="">Semua Status</option>
             ${['Belum Mulai', 'Berjalan', 'Selesai', 'Tertunda'].map((s) => `<option value="${s}" ${state.ui.ganttStatusFilter === s ? 'selected' : ''}>${s}</option>`).join('')}
@@ -1512,7 +1740,7 @@
                 <div class="gantt-label-row">
                   <div class="gantt-label-info">
                     <div class="gantt-label-title" title="${esc(t.title)}">${esc(t.title)}</div>
-                    <div class="gantt-label-meta">${formatDateID(t.startDate)} – ${formatDateID(t.endDate)}</div>
+                    <div class="gantt-label-meta">${t.startDate || t.endDate ? `${formatDateID(t.startDate)} – ${formatDateID(t.endDate)}` : 'Belum dijadwalkan'}</div>
                   </div>
                   <button class="btn-icon" data-edit-task="${esc(t.id)}" title="Edit tanggal & detail">&#9998;</button>
                 </div>
@@ -1528,18 +1756,27 @@
                 <div class="gantt-marker today" style="left:${todayX}px;">
                   <span class="gantt-marker-tag">Hari Ini</span>
                 </div>
-                <div class="gantt-marker wedding" style="left:${weddingX}px;">
+                ${rawWeddingDate ? `<div class="gantt-marker wedding" style="left:${weddingX}px;">
                   <span class="gantt-marker-tag">Hari-H</span>
-                </div>
+                </div>` : ''}
 
                 ${items.map((t) => {
-                  const s = t.startDate || today;
+                  const pal = barPalette[t.category] || { bg: '#f1eaf7', color: '#4c3e59' };
+                  const prog = computeTimelineProgress(t);
+                  if (!t.startDate && !t.endDate) {
+                    return `
+                      <div class="gantt-row" style="background-size:${scale === 'week' ? 7 * pxPerDay : 30 * pxPerDay}px 100%; display:flex; align-items:center;">
+                        <span class="badge badge-muted" style="margin-left:12px; font-style:italic; border:1px dashed var(--border-strong); background:var(--bg-soft);">
+                          Belum dijadwalkan
+                        </span>
+                      </div>
+                    `;
+                  }
+                  const s = t.startDate || t.endDate || today;
                   const e = (t.endDate && t.endDate >= s) ? t.endDate : s;
                   const left = diffDays(minDate, s) * pxPerDay;
                   const durDays = Math.max(1, diffDays(s, e) + 1);
                   const width = Math.max(22, durDays * pxPerDay);
-                  const pal = barPalette[t.category] || { bg: '#f1eaf7', color: '#4c3e59' };
-                  const prog = computeTimelineProgress(t);
                   return `
                     <div class="gantt-row" style="background-size:${scale === 'week' ? 7 * pxPerDay : 30 * pxPerDay}px 100%;">
                       <div class="gantt-bar"
@@ -1561,8 +1798,14 @@
           </div>
         ` : '<div class="empty-state"><div class="emoji">&#128197;</div>Belum ada kegiatan timeline. Tambahkan kegiatan pertama Anda!</div>'}
 
-        <div class="gantt-legend">
+        <div class="gantt-legend" style="flex-direction:column; align-items:flex-start; gap:8px;">
           <span><strong>Tip:</strong> Progres (%) dihitung otomatis dari posisi <strong>Hari Ini</strong> terhadap rentang tanggal mulai–selesai (atau 100% jika status <em>Selesai</em>). Geser bar atau tarik ujungnya untuk ubah jadwal, atau klik ikon pensil untuk edit presisi.</span>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            ${TIMELINE_CATEGORIES.map((c) => {
+              const p = TIMELINE_BAR_PALETTE[c];
+              return `<span class="badge" style="background:${p.bg}; color:${p.color}; font-size:11px;">${esc(c)}</span>`;
+            }).join('')}
+          </div>
         </div>
       </div>
     `;
@@ -1571,6 +1814,39 @@
       state.ui.ganttScale = b.dataset.scale;
       renderTimeline(el);
     }));
+    $('#btn-apply-anchor', el).addEventListener('click', async () => {
+      const nextDate = $('#tl-anchor-date', el).value;
+      if (!nextDate) {
+        toast('Pilih tanggal akad terlebih dahulu.', 'error');
+        return;
+      }
+      const prevDate = state.data.settings.weddingDate || '';
+      const hasEmpty = (state.data.timeline || []).some((t) => !t.startDate && !t.endDate);
+      if (nextDate === prevDate && !hasEmpty) {
+        toast('Tanggal akad sama dengan sebelumnya.', 'info');
+        return;
+      }
+      const btn = $('#btn-apply-anchor', el);
+      btn.disabled = true;
+      btn.textContent = 'Menghitung...';
+      try {
+        await saveSettingsData({ weddingDate: nextDate });
+        const count = await applyWeddingDateToTimeline(prevDate, nextDate);
+        renderAll();
+        toast(`Hari-H diatur ke ${formatDateID(nextDate)}. ${count} kegiatan otomatis dijadwalkan!`, 'success');
+      } catch (err) {
+        toast('Gagal memperbarui timeline: ' + err.message, 'error');
+      } finally {
+        if (document.body.contains(btn)) {
+          btn.disabled = false;
+          btn.textContent = 'Terapkan Tanggal';
+        }
+      }
+    });
+    $('#gantt-cat-filter', el).addEventListener('change', (e) => {
+      state.ui.ganttCatFilter = e.target.value;
+      renderTimeline(el);
+    });
     $('#gantt-status-filter', el).addEventListener('change', (e) => {
       state.ui.ganttStatusFilter = e.target.value;
       renderTimeline(el);
@@ -1674,7 +1950,9 @@
   }
 
   function openTimelineModal(item = null) {
-    const categories = ['Venue', 'Vendor', 'Kesehatan', 'Administrasi', 'Persiapan', 'Tamu', 'Hari-H'];
+    const categories = item && item.category && !TIMELINE_CATEGORIES.includes(item.category)
+      ? [item.category].concat(TIMELINE_CATEGORIES)
+      : TIMELINE_CATEGORIES;
     const initialProg = computeTimelineProgress(item || { startDate: todayISO(), endDate: addDays(todayISO(), 14), status: 'Belum Mulai' });
     openModal({
       title: item ? 'Edit Kegiatan Timeline' : 'Tambah Kegiatan Timeline',
@@ -1698,12 +1976,12 @@
           </div>
           <div class="form-row">
             <div class="form-group">
-              <label class="form-label">Tanggal Mulai *</label>
-              <input class="input" type="date" name="startDate" id="tl-start-input" required value="${esc(item ? item.startDate : todayISO())}" />
+              <label class="form-label">Tanggal Mulai (opsional)</label>
+              <input class="input" type="date" name="startDate" id="tl-start-input" value="${esc(item ? item.startDate : '')}" />
             </div>
             <div class="form-group">
-              <label class="form-label">Tanggal Selesai *</label>
-              <input class="input" type="date" name="endDate" id="tl-end-input" required value="${esc(item ? item.endDate : addDays(todayISO(), 14))}" />
+              <label class="form-label">Tanggal Selesai (opsional)</label>
+              <input class="input" type="date" name="endDate" id="tl-end-input" value="${esc(item ? item.endDate : '')}" />
             </div>
           </div>
           <div class="form-row">
@@ -1757,7 +2035,7 @@
         const fd = new FormData(form);
         const s = fd.get('startDate');
         const e = fd.get('endDate');
-        if (e < s) {
+        if (s && e && e < s) {
           toast('Tanggal selesai tidak boleh lebih awal dari tanggal mulai.', 'error');
           return false;
         }
@@ -3161,6 +3439,10 @@
           <div class="form-group">
             <label class="form-label">Tanggal Pernikahan (Hari-H)</label>
             <input class="input" type="date" name="weddingDate" value="${esc(s.weddingDate || '')}" />
+            <label style="display:flex; align-items:center; gap:7px; margin-top:6px; font-size:12px; color:var(--text-secondary); cursor:pointer;">
+              <input type="checkbox" name="shiftTimeline" checked />
+              Sesuaikan otomatis seluruh tanggal kegiatan Timeline bila Hari-H berubah
+            </label>
           </div>
           <div class="form-group">
             <label class="form-label">Kategori Tamu (pisahkan dengan koma)</label>
@@ -3214,16 +3496,25 @@
           e.preventDefault();
           const fd = new FormData(e.target);
           const toArr = (v) => String(v || '').split(',').map((x) => x.trim()).filter(Boolean);
+          const prevWeddingDate = s.weddingDate || '';
+          const nextWeddingDate = fd.get('weddingDate');
+          const shouldShift = fd.get('shiftTimeline') === 'on';
           await saveSettingsData({
             coupleTitle: fd.get('coupleTitle').trim(),
             groomName: fd.get('groomName').trim() || 'Pria',
             brideName: fd.get('brideName').trim() || 'Wanita',
-            weddingDate: fd.get('weddingDate'),
+            weddingDate: nextWeddingDate,
             guestCategories: toArr(fd.get('guestCategories')),
             budgetCategories: toArr(fd.get('budgetCategories')),
             seserahanCategories: toArr(fd.get('seserahanCategories')),
           });
-          toast('Pengaturan profil & kategori disimpan.', 'success');
+          if (shouldShift && nextWeddingDate && (prevWeddingDate !== nextWeddingDate || (state.data.timeline || []).some((t) => !t.startDate && !t.endDate))) {
+            const shifted = await applyWeddingDateToTimeline(prevWeddingDate, nextWeddingDate);
+            renderAll();
+            toast(`Pengaturan disimpan & ${shifted} kegiatan Timeline otomatis dijadwalkan!`, 'success');
+          } else {
+            toast('Pengaturan profil & kategori disimpan.', 'success');
+          }
           close();
         });
 
